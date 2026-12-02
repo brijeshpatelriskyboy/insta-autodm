@@ -39,7 +39,7 @@ export function PricingSection({ showHeading = true }: PricingSectionProps) {
               <p className="mt-2 text-sm text-slate-600">
                 Follow @comment2dm.ai and comment <strong>LITE</strong> on our Lite offer post. We will send your private Lite access code directly to your Instagram DM. First-time users get 1 Instagram account, 2 keyword rules and 200 DMs for 30 days.
               </p>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-700">
                 One Lite month per Comment2DM user and Instagram account. After 30 days, upgrade to continue automations.
               </p>
             </div>
@@ -56,14 +56,14 @@ export function PricingSection({ showHeading = true }: PricingSectionProps) {
           <button
             type="button"
             onClick={() => setBillingInterval("monthly")}
-            className={`rounded-full px-4 py-2 text-sm font-semibold ${billingInterval === "monthly" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"}`}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${billingInterval === "monthly" ? "bg-white text-slate-900 shadow-sm" : "text-slate-700"}`}
           >
             Monthly
           </button>
           <button
             type="button"
             onClick={() => setBillingInterval("annual")}
-            className={`rounded-full px-4 py-2 text-sm font-semibold ${billingInterval === "annual" ? "bg-brand-600 text-white shadow-sm" : "text-slate-500"}`}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${billingInterval === "annual" ? "bg-brand-600 text-white shadow-sm" : "text-slate-700"}`}
           >
             Annual · Save 20%
           </button>
