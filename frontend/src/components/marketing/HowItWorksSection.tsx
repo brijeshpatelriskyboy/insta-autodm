@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReelPreview } from "./ReelPreview";
 import { VIDEO_GUIDES } from "@/lib/video-guides";
 
 const reels = [
@@ -48,20 +49,11 @@ export function HowItWorksSection() {
               className="claude-reel-card group relative overflow-hidden rounded-[26px] border-2 border-[#8545ef] bg-[#eee6ff] p-2 shadow-[0_8px_0_#4b1fa0,0_24px_50px_-22px_rgba(75,31,160,.55)]"
               style={{ animationDelay: `${index * 90}ms` }}
             >
-              <video
-                className="aspect-[9/16] w-full rounded-[20px] bg-[#f6f3ff] object-cover"
-                autoPlay
-                muted
-                loop
-                controls
+              <ReelPreview
+                title={reel.title}
+                src={reel.src}
                 poster={"poster" in reel ? reel.poster : undefined}
-                preload="metadata"
-                playsInline
-                aria-label={reel.title}
-              >
-                <source src={reel.src} type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
+              />
             </div>
           ))}
         </div>
