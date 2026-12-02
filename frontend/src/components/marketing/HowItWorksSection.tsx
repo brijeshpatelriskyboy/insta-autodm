@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { VIDEO_GUIDES } from "@/lib/video-guides";
 
 const reels = [
@@ -32,6 +33,12 @@ export function HowItWorksSection() {
           <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.035em] text-[#151c30] sm:text-5xl">
             Watch Comment2DM in action
           </h2>
+          <Link
+            href="/guides/instagram-reels-comment-to-dm"
+            className="mt-4 inline-block font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+          >
+            Read the Instagram Reel comment-to-DM setup guide
+          </Link>
         </div>
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

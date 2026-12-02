@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/features",
     "/pricing",
     "/faq",
+    "/guides/instagram-reels-comment-to-dm",
     "/contact",
     "/terms",
     "/privacy",
