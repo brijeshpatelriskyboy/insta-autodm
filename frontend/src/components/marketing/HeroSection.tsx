@@ -62,15 +62,15 @@ export function HeroSection() {
           </div>
 
           <h1 className="animate-slide-up mt-8 text-4xl font-extrabold tracking-[-0.045em] text-[#151c30] sm:text-6xl lg:text-7xl">
-            Turn Instagram Comments Into{" "}
-            <span className="text-[#6a2fd0]">Conversations Automatically</span>
+            Automatically DM people who comment on your{" "}
+            <span className="text-[#6a2fd0]">Instagram Reels</span>
           </h1>
 
           <p
             className="animate-slide-up mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-[#5b6378] sm:text-xl"
             style={{ animationDelay: "0.1s" }}
           >
-            Connect Instagram, choose a keyword, write your reply, and let Comment2DM handle matching comments automatically.
+            Connect your Instagram account, choose a keyword for a Reel or post, and write your reply. When someone comments that keyword, Comment2DM automatically sends them a private DM.
           </p>
 
           <div
