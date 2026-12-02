@@ -6,7 +6,6 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { navLinks } from "@/lib/marketing-data";
-import { BetaBadge } from "@/components/trust/BetaBadge";
 
 export function MarketingHeader() {
   const [open, setOpen] = useState(false);
@@ -16,7 +15,6 @@ export function MarketingHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <Logo size="md" />
-          <BetaBadge />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
