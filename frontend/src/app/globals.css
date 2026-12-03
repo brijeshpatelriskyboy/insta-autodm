@@ -207,3 +207,13 @@
     transform: none;
   }
 }
+
+/* Homepage benefits: synchronized motion; cards remain in the normal layout. */
+.c2dm-benefits-pause{width:16px;height:16px;vertical-align:middle;accent-color:#6a2fd0;cursor:pointer}
+.c2dm-benefits-label{margin-left:8px;font-size:13px;font-weight:600;color:#4b1fa0;cursor:pointer}
+.c2dm-benefits-pause:focus-visible{outline:3px solid #6a2fd0;outline-offset:3px}
+.c2dm-benefit{min-width:0;overflow-wrap:break-word;animation:c2dm-benefit-enter .7s ease-out both,c2dm-benefit-float 3s ease-in-out .7s infinite}
+@keyframes c2dm-benefit-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes c2dm-benefit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.c2dm-benefits-pause:checked ~ .c2dm-benefits-grid .c2dm-benefit{animation:none;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.c2dm-benefit{animation:none}.c2dm-benefits-pause,.c2dm-benefits-label{display:none}}

@@ -84,3 +84,23 @@ describe("public website truth", () => {
     assert.match(demo, /Example \/ illustrative data/);
   });
 });
+
+describe("homepage simultaneous benefit cards", () => {
+  it("renders all three benefits together with the actual offer requirements", () => {
+    const hero = readSrc("components/marketing/HeroSection.tsx");
+    assert.match(hero, /Meta-Approved Automation/);
+    assert.match(hero, /Turn Comments into Conversations/);
+    assert.match(hero, /Get 50% OFF for 3 Months/);
+    assert.equal((hero.match(/<article className="c2dm-benefit /g) || []).length, 3);
+    assert.match(hero, /grid-cols-1 gap-4 md:grid-cols-3/);
+    assert.match(hero, /comment GREAT on our pinned Instagram post/);
+    assert.match(hero, /https:\/\/www\.instagram\.com\/comment2dm\.ai\//);
+    assert.doesNotMatch(hero, /\{promo\}/);
+  });
+  it("uses simultaneous CSS motion with pause and reduced-motion support", () => {
+    const css = readSrc("app/globals.css");
+    assert.match(css, /animation:c2dm-benefit-enter \.7s ease-out both,c2dm-benefit-float 3s ease-in-out \.7s infinite/);
+    assert.match(css, /\.c2dm-benefits-pause:checked ~ \.c2dm-benefits-grid \.c2dm-benefit\{animation:none/);
+    assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\.c2dm-benefit\{animation:none/);
+  });
+});
