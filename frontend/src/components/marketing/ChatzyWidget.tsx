@@ -18,8 +18,9 @@ const launcherStyle = `
   .chatzy-chatbot-icon:focus-visible { outline: 2px solid #7c3aed !important; outline-offset: 3px; }
   .chatzy-message-bubble-wrap { display: none !important; }
   .chatzy-chatbot-container {
+    box-sizing: border-box;
     min-width: 0;
-    width: min(400px, calc(100vw - 32px));
+    width: min(400px, calc(100vw - 48px));
   }
 `;
 
