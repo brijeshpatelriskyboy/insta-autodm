@@ -50,6 +50,7 @@ export function ChatzyWidget() {
         shadowObserver?.disconnect();
         launcherRef.current = launcher;
         launcher.setAttribute("aria-label", "Open Comment2DM chat");
+        launcher.title = "Chat with us";
         launcher.addEventListener("click", dismissOffer);
 
         timer = setTimeout(() => {
@@ -120,7 +121,7 @@ export function ChatzyWidget() {
             className="mt-2 min-h-8 rounded text-sm font-semibold text-brand-700 hover:underline focus-visible:outline-2 focus-visible:outline-brand-600"
             onClick={() => launcherRef.current?.click()}
           >
-            Chat about Lite
+            Chat with us
           </button>
         </aside>
       )}
