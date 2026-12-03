@@ -6,7 +6,13 @@ import { X } from "lucide-react";
 
 const offerSessionKey = "comment2dm:chat-lite-offer";
 const launcherStyle = `
-  .chatzy-chatbot-wrapper { margin: 0; right: 16px; bottom: 16px; }
+  .chatzy-chatbot-wrapper {
+    --chatzy-z-index: 999999999;
+    --chatzy-chatbot-mobile-z-index: 9999999999;
+    margin: 0;
+    right: 16px;
+    bottom: 16px;
+  }
   .chatzy-chatbot-icon { width: 52px !important; height: 52px !important; }
   .chatzy-chatbot-icon img { display: block; width: 100%; height: 100%; }
   .chatzy-chatbot-icon:focus-visible { outline: 2px solid #7c3aed !important; outline-offset: 3px; }
@@ -96,7 +102,7 @@ export function ChatzyWidget() {
       {showOffer && (
         <aside
           aria-label="Comment2DM Lite offer"
-          className="fixed right-4 bottom-[80px] z-[999999998] w-[min(280px,calc(100vw-32px))] rounded-2xl border border-brand-200 bg-white p-4 pr-11 text-slate-900 shadow-lg"
+          className="fixed right-4 bottom-[80px] z-[999999998] w-[280px] max-w-[calc(100vw_-_32px)] rounded-2xl border border-brand-200 bg-white p-4 pr-11 text-slate-900 shadow-lg"
         >
           <button
             type="button"
