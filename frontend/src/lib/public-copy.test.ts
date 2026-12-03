@@ -104,3 +104,32 @@ describe("homepage simultaneous benefit cards", () => {
     assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\.c2dm-benefit\{animation:none/);
   });
 });
+
+describe("homepage layout and moving headline", () => {
+  it("places registration first, features before steps, and all reels last", () => {
+    const home = readSrc("app/(marketing)/page.tsx");
+    const order = ["<HeroSection />", "<CTASection />", "<FeaturesGrid />", "<HowItWorksSection />", "<PricingSection />", "<FAQSection limit={6} />", "<ReelsSection />"];
+    let previous = -1;
+    for (const section of order) {
+      const position = home.indexOf(section);
+      assert.ok(position > previous, section);
+      previous = position;
+    }
+    const hero = readSrc("components/marketing/HeroSection.tsx");
+    assert.doesNotMatch(hero, /NO card details/);
+    assert.match(hero, /href="#reels"/);
+    assert.match(hero, /text-4xl font-extrabold tracking-\[-0\.045em\] text-\[#151c30\] sm:text-6xl lg:text-7xl/);
+    assert.match(hero, /Automatically DM people who comment on your Instagram Reels/);
+    assert.equal((hero.match(/className="c2dm-headline-copy"/g) || []).length, 2);
+    const reels = readSrc("components/marketing/HowItWorksSection.tsx");
+    assert.match(reels, /id="reels"/);
+    assert.equal((reels.match(/  VIDEO_GUIDES\./g) || []).length, 12);
+  });
+  it("uses a full-width scrolling lane and a readable static alternative", () => {
+    const css = readSrc("app/globals.css");
+    assert.match(css, /\.c2dm-headline\{width:100%;min-width:0;max-width:100%\}/);
+    assert.match(css, /animation:c2dm-headline-scroll 32s linear infinite/);
+    assert.match(css, /to\{transform:translateX\(-50%\)\}/);
+    assert.match(css, /\.c2dm-headline-pause:checked ~ \.c2dm-headline-static\{display:block/);
+  });
+});

@@ -217,3 +217,18 @@
 @keyframes c2dm-benefit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .c2dm-benefits-pause:checked ~ .c2dm-benefits-grid .c2dm-benefit{animation:none;opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.c2dm-benefit{animation:none}.c2dm-benefits-pause,.c2dm-benefits-label{display:none}}
+
+/* Full-width headline lane; no flex competition with the hero or buttons. */
+.c2dm-headline{width:100%;min-width:0;max-width:100%}
+.c2dm-headline h1{min-width:0;line-height:1.2}
+.c2dm-headline-pause{width:16px;height:16px;vertical-align:middle;accent-color:#6a2fd0;cursor:pointer}
+.c2dm-headline-label{margin-left:8px;font-size:13px;line-height:1.5;letter-spacing:normal;font-weight:600;color:#4b1fa0;vertical-align:middle;cursor:pointer}
+.c2dm-headline-pause:focus-visible{outline:3px solid #6a2fd0;outline-offset:3px}
+.c2dm-headline-window{display:block;overflow:hidden;width:100%;margin-top:12px;padding-block:.12em}
+.c2dm-headline-track{display:flex;width:max-content;animation:c2dm-headline-scroll 32s linear infinite}
+.c2dm-headline-copy{display:block;flex:none;white-space:nowrap;padding-inline:1em}
+.c2dm-headline-static{display:none;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
+@keyframes c2dm-headline-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.c2dm-headline-pause:checked ~ .c2dm-headline-window{display:none}
+.c2dm-headline-pause:checked ~ .c2dm-headline-static{display:block;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.c2dm-headline-window,.c2dm-headline-pause,.c2dm-headline-label{display:none}.c2dm-headline-static{display:block}.c2dm-headline-track{animation:none}}

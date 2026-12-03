@@ -21,10 +21,10 @@ function PromoCard({
       <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#efe7ff] text-2xl font-bold text-[#6a2fd0] shadow-sm">
         {symbol}
       </div>
-      <p className="text-[1.35rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#151c30]">
+      <p className="text-[1.35rem] font-extrabold leading-tight tracking-[-0.04em] text-[#151c30]">
         {title}
       </p>
-      <p className="mt-1 text-[1.35rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#6a2fd0]">
+      <p className="mt-1 text-[1.35rem] font-extrabold leading-tight tracking-[-0.04em] text-[#6a2fd0]">
         {emphasis}
       </p>
       <div className="mt-5 h-7 rounded-full bg-gradient-to-r from-[#f5f0ff] via-[#e5d6ff] to-[#cab0ff]" />
@@ -32,7 +32,7 @@ function PromoCard({
   );
 }
 
-// Four-card promotional hero approved for production.
+// Homepage promotional hero.
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#f6f3ff]">
@@ -52,10 +52,22 @@ export function HeroSection() {
           </div>
 
 
-          <h1 className="mt-8 text-4xl font-extrabold tracking-[-0.045em] text-[#151c30] sm:text-6xl lg:text-7xl">
-            Automatically DM people who comment on your{" "}
-            <span className="text-[#6a2fd0]">Instagram Reels</span>
+        </div>
+        <div className="c2dm-headline mt-8 text-center">
+          <h1 className="text-4xl font-extrabold tracking-[-0.045em] text-[#151c30] sm:text-6xl lg:text-7xl">
+            <span className="sr-only">Automatically DM people who comment on your Instagram Reels</span>
+            <input type="checkbox" id="c2dm-headline-pause" className="c2dm-headline-pause" />
+            <label htmlFor="c2dm-headline-pause" className="c2dm-headline-label">Pause moving headline</label>
+            <span className="c2dm-headline-window" aria-hidden="true">
+              <span className="c2dm-headline-track">
+                <span className="c2dm-headline-copy">Automatically DM people who comment on your{" "}<span className="text-[#6a2fd0]">Instagram Reels</span></span>
+                <span className="c2dm-headline-copy">Automatically DM people who comment on your{" "}<span className="text-[#6a2fd0]">Instagram Reels</span></span>
+              </span>
+            </span>
+            <span className="c2dm-headline-static" aria-hidden="true">Automatically DM people who comment on your{" "}<span className="text-[#6a2fd0]">Instagram Reels</span></span>
           </h1>
+        </div>
+        <div className="relative mx-auto max-w-5xl text-center">
 
           <p
             className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-[#5b6378] sm:text-xl"
@@ -72,7 +84,7 @@ export function HeroSection() {
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-            <Link href="#how-it-works">
+            <Link href="#reels">
               <Button variant="secondary" size="lg">
                 <Play className="h-4 w-4" />
                 Watch Reels
@@ -112,9 +124,8 @@ export function HeroSection() {
             </div>
           </section>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <PromoCard symbol="✦" title="Completely free" emphasis="for ONE month" />
-            <PromoCard symbol="⊘" title="NO card details" emphasis="needed" />
             <PromoCard symbol="✓" title="Meta" emphasis="Approved" />
             <PromoCard symbol="◎" title="Direct Login with" emphasis="Insta Account" />
           </div>
