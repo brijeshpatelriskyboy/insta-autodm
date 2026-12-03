@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 
+const greeting = "Hi, I am here to chat";
 const offerSessionKey = "comment2dm:chat-lite-offer";
 const launcherStyle = `
   .chatzy-chatbot-wrapper {
@@ -13,8 +14,33 @@ const launcherStyle = `
     right: 16px;
     bottom: 16px;
   }
-  .chatzy-chatbot-icon { width: 52px !important; height: 52px !important; }
-  .chatzy-chatbot-icon img { display: block; width: 100%; height: 100%; }
+  .chatzy-chatbot-icon {
+    position: relative;
+    width: 52px !important;
+    height: 52px !important;
+    overflow: visible;
+  }
+  .chatzy-chatbot-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  .comment2dm-chat-greeting {
+    position: absolute;
+    right: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: max-content;
+    max-width: calc(100vw - 100px);
+    padding: 8px 12px;
+    border: 1px solid #ddd6fe;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 2px 8px #0f172a1a;
+    font: 600 13px/1.4 system-ui, sans-serif;
+  }
   .chatzy-chatbot-icon:focus-visible { outline: 2px solid #7c3aed !important; outline-offset: 3px; }
   .chatzy-message-bubble-wrap { display: none !important; }
   .chatzy-chatbot-container {
@@ -49,8 +75,13 @@ export function ChatzyWidget() {
 
         shadowObserver?.disconnect();
         launcherRef.current = launcher;
-        launcher.setAttribute("aria-label", "Open Comment2DM chat");
-        launcher.title = "Chat with us";
+        launcher.setAttribute("aria-label", greeting);
+        if (!launcher.querySelector(".comment2dm-chat-greeting")) {
+          const label = document.createElement("span");
+          label.className = "comment2dm-chat-greeting";
+          label.textContent = greeting;
+          launcher.appendChild(label);
+        }
         launcher.addEventListener("click", dismissOffer);
 
         timer = setTimeout(() => {
