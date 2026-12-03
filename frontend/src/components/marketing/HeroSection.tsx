@@ -34,9 +34,6 @@ function PromoCard({
 
 // Four-card promotional hero approved for production.
 export function HeroSection() {
-  const promo =
-    "Meta-approved · Instagram Business and Creator comment-to-DM automation is available through Meta's approved production permissions. · Follow @comment2DM on Instagram and get your first three months half price.";
-
   return (
     <section className="relative overflow-hidden bg-[#f6f3ff]">
       <div className="pointer-events-none absolute inset-0">
@@ -54,9 +51,6 @@ export function HeroSection() {
             Instagram DM automation
           </div>
 
-          <p className="mt-8 rounded-xl border border-[#d8c8ff] bg-white/80 px-4 py-3 text-sm font-semibold text-[#4b1fa0] sm:text-base">
-            {promo}
-          </p>
 
           <h1 className="mt-8 text-4xl font-extrabold tracking-[-0.045em] text-[#151c30] sm:text-6xl lg:text-7xl">
             Automatically DM people who comment on your{" "}
@@ -93,6 +87,30 @@ export function HeroSection() {
               <span key={audience} className="font-medium">{audience}</span>
             ))}
           </div>
+
+          <section aria-label="Comment2DM platform benefits and offer" className="mt-10">
+            <input type="checkbox" id="c2dm-benefits-pause" className="c2dm-benefits-pause" />
+            <label htmlFor="c2dm-benefits-pause" className="c2dm-benefits-label">Pause card animation</label>
+            <div className="c2dm-benefits-grid mt-3 grid grid-cols-1 gap-4 md:grid-cols-3">
+              <article className="c2dm-benefit rounded-2xl border border-[#438c71] bg-[#152c29] p-5 text-center shadow-lg">
+                <span aria-hidden="true" className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#204638] text-2xl font-bold text-[#a7f3d0]">✓</span>
+                <h2 className="mt-3 text-lg font-bold leading-snug text-[#a7f3d0]">Meta-Approved Automation</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#e0f5ed]">Powered by Meta&apos;s approved production permissions.</p>
+              </article>
+              <article className="c2dm-benefit rounded-2xl border border-[#9670c8] bg-[#29203e] p-5 text-center shadow-lg">
+                <span aria-hidden="true" className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#493567] text-2xl font-bold text-[#e1ceff]">◎</span>
+                <h2 className="mt-3 text-lg font-bold leading-snug text-[#e1ceff]">Turn Comments into Conversations</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#eee4ff]">Automated DMs for Instagram Business and Creator accounts.</p>
+              </article>
+              <article className="c2dm-benefit rounded-2xl border border-[#cf81ba] bg-[#38233b] p-5 text-center shadow-lg">
+                <span aria-hidden="true" className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#603650] text-2xl">🎁</span>
+                <h2 className="mt-3 text-lg font-bold leading-snug text-[#f9bde8]">Get 50% OFF for 3 Months</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#f6e0ef]">Follow @comment2dm.ai and comment GREAT on our pinned Instagram post to unlock the offer on your initial paid subscription.</p>
+                <a href="https://www.instagram.com/comment2dm.ai/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg border border-[#f0aedc] bg-[#852f76] px-4 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Follow on Instagram <span aria-hidden="true" className="ml-1">→</span></a>
+                <p className="mt-2 text-xs leading-relaxed text-[#f6e0ef]">Continuous initial subscription required. Cancelling ends the offer.</p>
+              </article>
+            </div>
+          </section>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <PromoCard symbol="✦" title="Completely free" emphasis="for ONE month" />
